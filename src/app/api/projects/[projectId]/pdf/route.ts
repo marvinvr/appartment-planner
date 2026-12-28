@@ -6,9 +6,9 @@ import { savePdf } from "@/lib/storage";
 
 export async function POST(
   request: NextRequest,
-  { params }: { params: { projectId: string } }
+  { params }: { params: Promise<{ projectId: string }> }
 ) {
-  const projectId = parseInt(params.projectId);
+  const projectId = parseInt((await params).projectId);
 
   const formData = await request.formData();
   const file = formData.get("file") as File | null;
@@ -32,9 +32,10 @@ export async function POST(
 
 export async function GET(
   _request: NextRequest,
-  { params }: { params: { projectId: string } }
+  { params }: { params: Promise<{ projectId: string }> }
 ) {
+  const { projectId } = await params;
   return NextResponse.redirect(
-    new URL(`/api/pdf/${params.projectId}`, process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000")
+    new URL(`/api/pdf/${projectId}`, process.env.NEXT_PUBLIC_BASE_URL || "http://localhost:3000")
   );
 }

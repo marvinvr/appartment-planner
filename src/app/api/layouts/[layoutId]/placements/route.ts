@@ -5,9 +5,9 @@ import { eq } from "drizzle-orm";
 
 export async function GET(
   _request: NextRequest,
-  { params }: { params: { layoutId: string } }
+  { params }: { params: Promise<{ layoutId: string }> }
 ) {
-  const layoutId = parseInt(params.layoutId);
+  const layoutId = parseInt((await params).layoutId);
 
   const rows = await db
     .select({
@@ -37,9 +37,9 @@ export async function GET(
 
 export async function POST(
   request: NextRequest,
-  { params }: { params: { layoutId: string } }
+  { params }: { params: Promise<{ layoutId: string }> }
 ) {
-  const layoutId = parseInt(params.layoutId);
+  const layoutId = parseInt((await params).layoutId);
   const body = await request.json();
   const { furnitureItemId, xPx, yPx, rotationDeg } = body;
 

@@ -5,9 +5,9 @@ import { eq } from "drizzle-orm";
 
 export async function PUT(
   request: NextRequest,
-  { params }: { params: { layoutId: string; placementId: string } }
+  { params }: { params: Promise<{ layoutId: string; placementId: string }> }
 ) {
-  const placementId = parseInt(params.placementId);
+  const placementId = parseInt((await params).placementId);
   const body = await request.json();
 
   const updates: Record<string, unknown> = {};
@@ -31,9 +31,9 @@ export async function PUT(
 
 export async function DELETE(
   _request: NextRequest,
-  { params }: { params: { layoutId: string; placementId: string } }
+  { params }: { params: Promise<{ layoutId: string; placementId: string }> }
 ) {
-  const placementId = parseInt(params.placementId);
+  const placementId = parseInt((await params).placementId);
 
   await db.delete(placements).where(eq(placements.id, placementId));
 
