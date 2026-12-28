@@ -5,9 +5,9 @@ import { eq } from "drizzle-orm";
 
 export async function GET(
   _request: NextRequest,
-  { params }: { params: { layoutId: string } }
+  { params }: { params: Promise<{ layoutId: string }> }
 ) {
-  const layoutId = parseInt(params.layoutId);
+  const layoutId = parseInt((await params).layoutId);
 
   const [layout] = await db
     .select()
@@ -46,9 +46,9 @@ export async function GET(
 
 export async function PUT(
   request: NextRequest,
-  { params }: { params: { layoutId: string } }
+  { params }: { params: Promise<{ layoutId: string }> }
 ) {
-  const layoutId = parseInt(params.layoutId);
+  const layoutId = parseInt((await params).layoutId);
   const body = await request.json();
   const { name } = body;
 
@@ -67,9 +67,9 @@ export async function PUT(
 
 export async function POST(
   _request: NextRequest,
-  { params }: { params: { layoutId: string } }
+  { params }: { params: Promise<{ layoutId: string }> }
 ) {
-  const layoutId = parseInt(params.layoutId);
+  const layoutId = parseInt((await params).layoutId);
 
   const [original] = await db
     .select()
@@ -105,9 +105,9 @@ export async function POST(
 
 export async function DELETE(
   _request: NextRequest,
-  { params }: { params: { layoutId: string } }
+  { params }: { params: Promise<{ layoutId: string }> }
 ) {
-  const layoutId = parseInt(params.layoutId);
+  const layoutId = parseInt((await params).layoutId);
 
   await db.delete(layouts).where(eq(layouts.id, layoutId));
 

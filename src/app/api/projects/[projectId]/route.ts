@@ -7,9 +7,9 @@ import { existsSync, unlinkSync } from "fs";
 
 export async function GET(
   _request: NextRequest,
-  { params }: { params: { projectId: string } }
+  { params }: { params: Promise<{ projectId: string }> }
 ) {
-  const projectId = parseInt(params.projectId);
+  const projectId = parseInt((await params).projectId);
 
   const [project] = await db
     .select()
@@ -25,9 +25,9 @@ export async function GET(
 
 export async function DELETE(
   _request: NextRequest,
-  { params }: { params: { projectId: string } }
+  { params }: { params: Promise<{ projectId: string }> }
 ) {
-  const projectId = parseInt(params.projectId);
+  const projectId = parseInt((await params).projectId);
 
   const pdfPath = getPdfPath(projectId);
   if (existsSync(pdfPath)) {
@@ -41,9 +41,9 @@ export async function DELETE(
 
 export async function PATCH(
   request: NextRequest,
-  { params }: { params: { projectId: string } }
+  { params }: { params: Promise<{ projectId: string }> }
 ) {
-  const projectId = parseInt(params.projectId);
+  const projectId = parseInt((await params).projectId);
   const body = await request.json();
 
   const updates: Record<string, unknown> = {};

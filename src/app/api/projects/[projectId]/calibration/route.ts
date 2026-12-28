@@ -6,9 +6,9 @@ import { computePixelsPerCm } from "@/lib/calibration";
 
 export async function POST(
   request: NextRequest,
-  { params }: { params: { projectId: string } }
+  { params }: { params: Promise<{ projectId: string }> }
 ) {
-  const projectId = parseInt(params.projectId);
+  const projectId = parseInt((await params).projectId);
   const body = await request.json();
   const { x1, y1, x2, y2, realCm } = body;
 

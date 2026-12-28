@@ -3,9 +3,9 @@ import { readPdfFile } from "@/lib/pdf";
 
 export async function GET(
   _request: NextRequest,
-  { params }: { params: { projectId: string } }
+  { params }: { params: Promise<{ projectId: string }> }
 ) {
-  const projectId = parseInt(params.projectId);
+  const projectId = parseInt((await params).projectId);
 
   const pdfBuffer = await readPdfFile(projectId);
 

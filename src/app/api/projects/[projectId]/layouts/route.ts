@@ -5,9 +5,9 @@ import { eq } from "drizzle-orm";
 
 export async function GET(
   _request: NextRequest,
-  { params }: { params: { projectId: string } }
+  { params }: { params: Promise<{ projectId: string }> }
 ) {
-  const projectId = parseInt(params.projectId);
+  const projectId = parseInt((await params).projectId);
 
   const allLayouts = await db
     .select()
@@ -19,9 +19,9 @@ export async function GET(
 
 export async function POST(
   request: NextRequest,
-  { params }: { params: { projectId: string } }
+  { params }: { params: Promise<{ projectId: string }> }
 ) {
-  const projectId = parseInt(params.projectId);
+  const projectId = parseInt((await params).projectId);
   const body = await request.json();
   const { name } = body;
 
